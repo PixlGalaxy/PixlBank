@@ -70,8 +70,24 @@ const InvestmentChart = ({ investment }: { investment: Investment }) => {
             <CartesianGrid vertical={false} stroke="var(--chart-grid)" />
             <XAxis
               dataKey="date"
-              tickFormatter={(d: string) => shortDate(d, language)}
-              tick={{ fill: 'var(--chart-ink-muted)', fontSize: 11 }}
+              tickFormatter={(d: string) => (inRange && d === now ? t('investments.chartToday') : shortDate(d, language))}
+              // Today's tick reads "Today" in the balance's blue, so it isn't mistaken for the month end next to it.
+              tick={({ x, y, payload }) => {
+                const isToday = inRange && payload.value === now;
+                return (
+                  <text
+                    x={x}
+                    y={y}
+                    dy="0.71em"
+                    textAnchor="middle"
+                    fontSize={11}
+                    fontWeight={isToday ? 600 : undefined}
+                    fill={isToday ? 'var(--series-principal)' : 'var(--chart-ink-muted)'}
+                  >
+                    {isToday ? t('investments.chartToday') : shortDate(String(payload.value), language)}
+                  </text>
+                );
+              }}
               tickLine={false}
               axisLine={{ stroke: 'var(--chart-grid)' }}
               minTickGap={16}

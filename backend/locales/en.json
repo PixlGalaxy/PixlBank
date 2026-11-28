@@ -57,6 +57,7 @@
   "investments.chartProjected": "Expected",
   "investments.chartInvested": "Money put in",
   "investments.chartInterest": "{amount} of it is interest",
+  "investments.chartToday": "Today",
   "investments.tabMovements": "Contributions & withdrawals",
   "investments.tabStatement": "Statement",
   "investments.deleteContributionTitle": "Delete contribution?",

@@ -57,6 +57,7 @@
   "investments.chartProjected": "Esperado",
   "investments.chartInvested": "Dinero aportado",
   "investments.chartInterest": "{amount} son intereses",
+  "investments.chartToday": "Hoy",
   "investments.tabMovements": "Aportes y retiros",
   "investments.tabStatement": "Estado de cuenta",
   "investments.deleteContributionTitle": "¿Eliminar aporte?",
